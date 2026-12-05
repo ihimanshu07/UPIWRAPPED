@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-backdrop text-paper font-sans antialiased;
+    /* Story UI: never bounce-scroll, never show a scrollbar behind the frame. */
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Tabular numerals everywhere, so count-ups don't jitter. */
+  :root {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  ::selection {
+    @apply bg-accent text-accentInk;
+  }
+
+  /* Visible focus for keyboard users only. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-ink;
+  }
+}
+
+@layer utilities {
+  /* The one display size, the one label style, the one body size. */
+  .t-display {
+    @apply text-display font-semibold;
+  }
+
+  .t-display-sm {
+    @apply text-displaySm font-semibold;
+  }
+
+  .t-label {
+    @apply text-label font-medium uppercase text-muted;
+  }
+
+  .t-body {
+    @apply text-body text-muted;
+  }
+
+  /*
+   * The signature move, borrowed from the reference: one emphasised word per
+   * card set in a high-contrast serif italic against the grotesque. Optically
+   * larger because serif lowercase runs smaller at the same point size.
+   */
+  .t-em {
+    @apply font-serif italic font-normal;
+    font-size: 1.08em;
+    letter-spacing: -0.015em;
+  }
+
+  /* A raised block. No shadow — elevation is carried by the surface alone. */
+  .surface-card {
+    @apply rounded-card bg-surface;
+  }
+
+  .hairline {
+    @apply border-hairline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
