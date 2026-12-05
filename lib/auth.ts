@@ -33,6 +33,26 @@ export class AuthError extends Error {
   }
 }
 
+/**
+ * The "no client ID" message, written for wherever the page is actually
+ * running. `.env.local` is a local-development file: a host never reads it,
+ * so telling someone on a deployed site to edit it sends them in a circle.
+ */
+function missingClientIdMessage(): string {
+  const host = typeof location === 'undefined' ? '' : location.hostname;
+  const local = host === 'localhost' || host === '127.0.0.1' || host === '';
+
+  const where = local
+    ? 'Add NEXT_PUBLIC_GOOGLE_CLIENT_ID to a .env.local file in the project ' +
+      'root and restart the server.'
+    : 'Add NEXT_PUBLIC_GOOGLE_CLIENT_ID in your host’s environment ' +
+      'variables (on Vercel: Settings → Environment Variables) and then ' +
+      'redeploy — the value is baked in at build time, so saving it alone ' +
+      'does nothing.';
+
+  return `Google sign-in is not set up yet. ${where} See docs/SETUP.md. You can keep going without an account in the meantime.`;
+}
+
 let scriptPromise: Promise<void> | null = null;
 
 function loadGoogleScript(): Promise<void> {
@@ -87,11 +107,7 @@ interface GoogleGlobal {
 export async function signInWithGoogle(): Promise<GoogleProfile> {
   const clientId = googleClientId();
   if (!clientId) {
-    throw new AuthError(
-      'Google sign-in is not set up yet. Add NEXT_PUBLIC_GOOGLE_CLIENT_ID to a ' +
-        '.env.local file and restart the server — see docs/SETUP.md. You can ' +
-        'keep going without an account in the meantime.',
-    );
+    throw new AuthError(missingClientIdMessage());
   }
 
   await loadGoogleScript();

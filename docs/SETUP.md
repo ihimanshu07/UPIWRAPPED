@@ -108,21 +108,40 @@ browser. Without it the value stays server-side and sign-in will not see it.
 
 ### On Vercel
 
-Project → **Settings** → **Environment Variables**:
+`.env.local` is a local file. **Vercel never sees it** — it is gitignored, and
+hosts do not read it even when it is pushed. The deployed site needs the value
+set on Vercel itself.
 
-| Name | Value |
-|---|---|
-| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | your client ID |
+1. Project → **Settings** → **Environment Variables**:
 
-Add it for Production, Preview and Development, then redeploy. Remember to add
-the deployed URL to **Authorised JavaScript origins** in the Google console
-too, or sign-in will fail with `origin_mismatch`.
+   | Name | Value |
+   |---|---|
+   | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | your client ID |
+
+   Tick Production, Preview and Development.
+
+2. **Redeploy.** This step is not optional. `NEXT_PUBLIC_` values are compiled
+   into the JavaScript bundle at build time, so the deployment that is already
+   live was built without the variable and will never pick it up. Deployments →
+   latest → **⋯ → Redeploy**.
+
+3. Add your deployed origins to **Authorised JavaScript origins** in the
+   [Google console](https://console.cloud.google.com/apis/credentials) —
+   origin only, no path, no trailing slash:
+
+   ```
+   https://your-project.vercel.app
+   ```
+
+   Preview deployments get a new URL each time, so sign-in only works on
+   origins you have listed. Add your production domain and test there.
 
 ### Checking it worked
 
-Tap **Continue with Google**. If you see
-*"Google sign-in is not configured"*, the app cannot see the variable — check
-the filename, the `NEXT_PUBLIC_` prefix, and that you restarted the server.
+Tap **Continue with Google**. The message tells you which environment it is
+complaining about: locally it asks for `.env.local`, and on a deployed site it
+asks for your host's environment variables. If the deployed site still asks
+after you set the variable, you have not redeployed yet.
 
 ---
 
