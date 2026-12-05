@@ -98,6 +98,9 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=1234567890-abcdefg.apps.googleusercontent.com
 Copy `.env.example` as a starting point. Then **restart the dev server** —
 Next.js only reads env files at startup.
 
+> **It has to be `.env.local`.** Editing `.env.example` changes nothing:
+> that file is a template, and Next.js never reads it.
+
 The `NEXT_PUBLIC_` prefix is what tells Next.js to expose the value to the
 browser. Without it the value stays server-side and sign-in will not see it.
 
@@ -127,7 +130,7 @@ the filename, the `NEXT_PUBLIC_` prefix, and that you restarted the server.
 
 | What you see | What it means |
 |---|---|
-| "Google sign-in is not configured" | `.env.local` missing, misnamed, or the server was not restarted |
+| "Google sign-in is not set up yet" | `.env.local` missing or misnamed (`.env.example` does not count), or the server was not restarted |
 | Popup closes instantly, `origin_mismatch` | The origin you are on is not in **Authorised JavaScript origins** |
 | "Access blocked: app not verified" | Your consent screen is in *Testing* and this account is not a **Test user** |
 | "Sign-in was blocked. Allow pop-ups" | The browser blocked the popup; allow pop-ups for this site |

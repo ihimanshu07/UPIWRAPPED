@@ -9,7 +9,7 @@ import { useAppStore } from '@/lib/store';
 import { firstName } from '@/lib/auth';
 import { generateSampleTransactions } from '@/lib/sampleData';
 import { loadCsv, ParseError, parseWithAdapters } from '@/lib/parsers';
-import { motion as tokens, WRAPPED_YEAR } from '@/lib/design-tokens';
+import { motion as tokens } from '@/lib/design-tokens';
 
 /**
  * One transaction is enough to render cards. The story adapts to whatever
@@ -152,8 +152,12 @@ export function UploadScreen() {
 
         <div className="space-y-5">
           <motion.h1 variants={item} className="t-display-sm text-paper">
+            {/* No year here. The period comes from the file, which may be a
+                single month, and announcing "2026" before anything is read
+                was wrong as often as it was right. Card 1 states the real
+                range once the statement is in. */}
             {name ? `${name}'s` : 'Your'}{' '}
-            <span className="t-em text-accent">{WRAPPED_YEAR}</span>
+            <span className="t-em text-accent">spending</span>
             <br />
             in UPI.
           </motion.h1>
